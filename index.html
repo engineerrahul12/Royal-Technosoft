@@ -1,0 +1,1447 @@
+
+<!-- 385 -->
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Technosoft Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROYAL TECHNOSOFT DIRECTORY — Pure HTML/CSS/JS
+   Developer: Rahul Sah | Royal Technosoft, Birgunj, Nepal
+═══════════════════════════════════════════════════════════ */
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg:          #0b1628;
+  --surface:     #111f3a;
+  --surface2:    #162444;
+  --border:      #1e3058;
+  --accent:      #6366f1;
+  --accent2:     #818cf8;
+  --gold:        #f0a500;
+  --gold2:       #fbbf24;
+  --text:        #e2eaf8;
+  --muted:       #7a93bb;
+  --danger:      #ef4444;
+  --success:     #22c55e;
+  --r:           14px;
+  --rs:          8px;
+  --shadow:      0 8px 32px rgba(0,0,0,.45);
+  --shadow-sm:   0 2px 12px rgba(0,0,0,.3);
+  --t:           .22s ease;
+  --font-d:      'Sora', sans-serif;
+  --font-b:      'Inter', sans-serif;
+}
+[data-theme="light"] {
+  --bg:       #f0f4ff;
+  --surface:  #ffffff;
+  --surface2: #e8eeff;
+  --border:   #c7d2f0;
+  --text:     #0f172a;
+  --muted:    #5a6a8a;
+  --shadow:   0 8px 32px rgba(0,0,0,.12);
+  --shadow-sm:0 2px 12px rgba(0,0,0,.08);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);line-height:1.6;transition:background var(--t),color var(--t);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:var(--font-b)}
+
+/* ── Utility ────────────────────────────────────────────── */
+.hidden{display:none!important}
+.flex{display:flex;align-items:center}
+.gap-sm{gap:.5rem}
+.gap{gap:.85rem}
+.wrap{flex-wrap:wrap}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:.83rem}
+.bold{font-weight:600}
+.w100{width:100%}
+.page{display:none}
+.page.active{display:block}
+.container{max-width:1220px;margin-inline:auto;padding-inline:1.25rem}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ══════════════ NAVBAR ══════════════ */
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(11,22,40,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:.8rem 0;
+  transition:background var(--t);
+}
+[data-theme="light"] .navbar{background:rgba(255,255,255,.85)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-d);font-weight:700;font-size:1.1rem;color:var(--text);cursor:pointer}
+.brand-icon{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:grid;place-items:center;font-size:1rem;
+}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a,.nav-links button{
+  font-size:.87rem;font-weight:500;color:var(--muted);background:none;border:none;
+  transition:color var(--t);cursor:pointer;
+}
+.nav-links a:hover,.nav-links button:hover,.nav-links a.active{color:var(--text)}
+.theme-btn{
+  width:34px;height:34px;border-radius:50%;border:none;
+  background:var(--surface2);color:var(--text);font-size:.9rem;
+  display:grid;place-items:center;transition:background var(--t);
+}
+.theme-btn:hover{background:var(--accent);color:#fff}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;padding:.3rem}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;display:block;transition:var(--t)}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:6rem 0 5rem;text-align:center;
+  background:linear-gradient(160deg,#060e1f 0%,#0b1628 40%,#0d1a35 100%);
+}
+[data-theme="light"] .hero{background:linear-gradient(160deg,#1a237e 0%,#283593 40%,#3949ab 100%)}
+#constellation{position:absolute;inset:0;pointer-events:none}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;
+  border:1px solid rgba(240,165,0,.35);background:rgba(240,165,0,.08);
+  color:var(--gold);padding:.35rem 1rem;border-radius:99px;
+  font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+}
+.hero h1{
+  font-family:var(--font-d);font-weight:800;
+  font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.1;
+  color:#fff;margin-bottom:1.1rem;position:relative;
+}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{
+  color:rgba(255,255,255,.65);font-size:1.08rem;
+  max-width:520px;margin:0 auto 2.5rem;position:relative;
+}
+.search-hero{
+  max-width:560px;margin-inline:auto;position:relative;
+}
+.search-hero input{
+  width:100%;padding:1rem 1.25rem 1rem 3.2rem;
+  border-radius:12px;border:2px solid rgba(99,102,241,.3);
+  background:rgba(255,255,255,.07);backdrop-filter:blur(8px);
+  color:#fff;font-size:.97rem;font-family:var(--font-b);outline:none;
+  transition:border-color var(--t),background var(--t);
+}
+[data-theme="light"] .search-hero input{background:rgba(255,255,255,.9);color:#0f172a}
+.search-hero input::placeholder{color:rgba(255,255,255,.4)}
+[data-theme="light"] .search-hero input::placeholder{color:#8a9bb8}
+.search-hero input:focus{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.search-hero i{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.45);font-size:.95rem}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;flex-wrap:wrap}
+.hstat{text-align:center}
+.hstat-n{font-family:var(--font-d);font-size:1.8rem;font-weight:800;color:var(--gold2)}
+.hstat-l{font-size:.73rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.07em;margin-top:.2rem}
+
+/* ══════════════ CATEGORY BAR ══════════════ */
+.cat-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:.75rem 0;position:sticky;top:57px;z-index:100;
+}
+.cat-pills{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cat-pills::-webkit-scrollbar{display:none}
+.pill{
+  padding:.36rem .95rem;border-radius:99px;font-size:.8rem;font-weight:500;
+  cursor:pointer;white-space:nowrap;border:1px solid var(--border);
+  background:transparent;color:var(--muted);transition:all var(--t);flex-shrink:0;
+}
+.pill:hover{color:var(--text);border-color:var(--accent)}
+.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ══════════════ DIRECTORY SECTION ══════════════ */
+.dir-section{padding:3rem 0 4rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:.75rem}
+.section-title{font-family:var(--font-d);font-size:1.3rem;font-weight:700}
+.section-title span{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.15rem}
+
+/* ── Site Card ──────────────────────────────────────────── */
+.site-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.35rem;display:flex;flex-direction:column;gap:.85rem;
+  box-shadow:var(--shadow-sm);cursor:default;
+  transition:transform var(--t),box-shadow var(--t),border-color var(--t);
+  animation:fadeUp .3s ease both;
+}
+.site-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card-head{display:flex;align-items:center;gap:.9rem}
+.site-logo{
+  width:50px;height:50px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:grid;place-items:center;
+  font-family:var(--font-d);font-weight:700;font-size:1.2rem;color:#fff;
+  overflow:hidden;
+}
+.site-logo img{width:100%;height:100%;object-fit:cover}
+.site-meta{flex:1;min-width:0}
+.site-name{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-tag{
+  display:inline-block;margin-top:.25rem;
+  font-size:.7rem;font-weight:600;padding:.15rem .55rem;
+  border-radius:99px;background:rgba(99,102,241,.15);color:var(--accent2);
+  text-transform:uppercase;letter-spacing:.04em;
+}
+.site-desc{font-size:.85rem;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.card-foot{margin-top:.25rem}
+.btn-visit{
+  display:flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.55rem .9rem;border-radius:8px;font-size:.82rem;font-weight:600;border:none;
+  background:linear-gradient(135deg,var(--accent),#4f46e5);
+  color:#fff;width:100%;transition:opacity var(--t),transform var(--t);
+}
+.btn-visit:hover{opacity:.85;transform:scale(.98)}
+
+/* ── Empty State ────────────────────────────────────────── */
+.empty{grid-column:1/-1;text-align:center;padding:4rem 1rem}
+.empty-icon{font-size:3rem;opacity:.25;display:block;margin-bottom:1rem}
+.empty p{color:var(--muted)}
+
+/* ══════════════ CONTACT SECTION ══════════════ */
+.contact-sec{
+  padding:4.5rem 0;
+  background:linear-gradient(160deg,#07102a 0%,#0b1628 100%);
+  border-top:1px solid var(--border);
+}
+[data-theme="light"] .contact-sec{background:linear-gradient(160deg,#e8eeff 0%,#f0f4ff 100%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
+.contact-info h2{font-family:var(--font-d);font-size:1.75rem;font-weight:800;margin-bottom:.75rem}
+.contact-info h2 em{font-style:normal;color:var(--gold)}
+.contact-info p{color:var(--muted);margin-bottom:1.75rem;font-size:.93rem}
+.cinfo-item{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.cinfo-icon{width:38px;height:38px;border-radius:9px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.25);color:var(--accent2);display:grid;place-items:center;flex-shrink:0;font-size:.9rem}
+
+/* ── Form Card ──────────────────────────────────────────── */
+.form-card{background:var(--surface);border-radius:var(--r);padding:2rem;border:1px solid var(--border);box-shadow:var(--shadow)}
+.form-card h3{font-family:var(--font-d);font-size:1.05rem;margin-bottom:1.35rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.form-group{margin-bottom:.9rem}
+.form-group label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.38rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.form-control{
+  width:100%;padding:.72rem 1rem;border-radius:var(--rs);
+  border:1.5px solid var(--border);background:var(--surface2);
+  color:var(--text);font-family:var(--font-b);font-size:.9rem;outline:none;
+  transition:border-color var(--t),box-shadow var(--t);
+}
+.form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+textarea.form-control{resize:vertical;min-height:110px}
+select.form-control option{background:var(--surface)}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.72rem 1.4rem;border-radius:var(--rs);font-size:.88rem;font-weight:600;
+  border:none;transition:all var(--t);font-family:var(--font-b);cursor:pointer;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#b8860b,var(--gold));color:#fff}
+.btn-gold:hover{opacity:.88}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-success{background:var(--success);color:#fff}
+.btn-sm{padding:.4rem .85rem;font-size:.78rem}
+.btn-block{width:100%}
+
+/* ── Alert ──────────────────────────────────────────────── */
+.alert{
+  padding:.8rem 1rem;border-radius:var(--rs);margin-bottom:1rem;
+  font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.55rem;
+  animation:fadeUp .3s ease;
+}
+.alert-success{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.25)}
+.alert-error{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.alert-info{background:rgba(99,102,241,.12);color:var(--accent2);border:1px solid rgba(99,102,241,.25)}
+
+/* ══════════════ FOOTER ══════════════ */
+footer{background:#050e1d;border-top:1px solid var(--border);padding:1.75rem;text-align:center;font-size:.83rem;color:var(--muted)}
+[data-theme="light"] footer{background:#1a237e;color:rgba(255,255,255,.6)}
+footer strong{color:var(--gold)}
+
+/* ══════════════ ADMIN PANEL ══════════════ */
+.admin-layout{display:flex;min-height:100vh}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar{
+  width:240px;background:#07102a;border-right:1px solid var(--border);
+  min-height:100vh;position:fixed;top:0;left:0;z-index:200;
+  display:flex;flex-direction:column;transition:transform .28s ease;
+}
+[data-theme="light"] .sidebar{background:#1a237e}
+.sb-brand{
+  padding:1.3rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:.65rem;
+}
+.sb-brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;font-size:.95rem;flex-shrink:0}
+.sb-brand-text{font-family:var(--font-d);font-weight:700;font-size:.88rem;color:#fff;line-height:1.25}
+.sb-brand-text small{display:block;font-size:.66rem;color:var(--gold);font-weight:400;margin-top:.1rem}
+.sb-nav{flex:1;padding:.75rem 0;overflow-y:auto}
+.sb-label{padding:.5rem 1.1rem;font-size:.64rem;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-top:.4rem}
+.sb-link{
+  display:flex;align-items:center;gap:.65rem;padding:.68rem 1.1rem;
+  color:rgba(255,255,255,.65);font-size:.84rem;font-weight:500;
+  border:none;background:none;width:100%;text-align:left;
+  transition:all .18s;border-left:3px solid transparent;cursor:pointer;
+}
+.sb-link i{width:17px;text-align:center;font-size:.86rem;opacity:.7}
+.sb-link:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-link.active{background:rgba(99,102,241,.15);color:#fff;border-left-color:var(--accent)}
+.sb-link.active i{opacity:1}
+.sb-unread{
+  margin-left:auto;background:rgba(239,68,68,.85);color:#fff;
+  font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:99px;
+}
+.sb-footer{padding:1rem 1.1rem;border-top:1px solid rgba(255,255,255,.08)}
+.sb-footer button{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:rgba(255,255,255,.4);background:none;border:none;transition:color .18s}
+.sb-footer button:hover{color:#f87171}
+
+/* ── Admin Main ─────────────────────────────────────────── */
+.admin-main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  height:58px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;
+  position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);
+}
+.topbar-title{font-weight:600;font-size:.97rem}
+.topbar-right{display:flex;align-items:center;gap:.85rem}
+.admin-pill{background:rgba(99,102,241,.15);color:var(--accent2);padding:.28rem .8rem;border-radius:99px;font-size:.75rem;font-weight:600}
+.content{padding:1.6rem 1.5rem;flex:1}
+
+/* ── Stat Cards ─────────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.6rem}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.1rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow-sm);transition:transform var(--t)}
+.scard:hover{transform:translateY(-3px)}
+.scard-icon{width:48px;height:48px;border-radius:11px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.si-blue{background:rgba(99,102,241,.15);color:var(--accent2)}
+.si-gold{background:rgba(240,165,0,.15);color:var(--gold2)}
+.si-green{background:rgba(34,197,94,.12);color:#4ade80}
+.si-purple{background:rgba(168,85,247,.12);color:#c084fc}
+.scard-n{font-family:var(--font-d);font-size:1.7rem;font-weight:800;line-height:1}
+.scard-l{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+
+/* ── Admin Views ────────────────────────────────────────── */
+.admin-view{display:none}
+.admin-view.active{display:block}
+
+/* ── Table Card ─────────────────────────────────────────── */
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+.tcard-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.65rem}
+.tcard-title{font-weight:600;font-size:.93rem}
+.t-table{width:100%;border-collapse:collapse}
+.t-table th{text-align:left;padding:.65rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--border)}
+.t-table td{padding:.8rem 1rem;font-size:.86rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.t-table tr:last-child td{border-bottom:none}
+.t-table tr:hover td{background:var(--surface2)}
+.t-empty{text-align:center;padding:2.5rem!important;color:var(--muted)}
+
+/* ── Badge ──────────────────────────────────────────────── */
+.badge{display:inline-block;padding:.18rem .55rem;border-radius:99px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.b-blue{background:rgba(99,102,241,.15);color:var(--accent2)}
+.b-green{background:rgba(34,197,94,.12);color:#4ade80}
+.b-orange{background:rgba(249,115,22,.12);color:#fb923c}
+.b-red{background:rgba(239,68,68,.12);color:#f87171}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--danger);display:inline-block;margin-left:.35rem}
+
+/* ── Action buttons ─────────────────────────────────────── */
+.act{display:flex;gap:.4rem}
+
+/* ── Modal ──────────────────────────────────────────────── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);
+  z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:2rem;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow);animation:fadeUp .25s ease;
+}
+.modal h3{font-family:var(--font-d);font-size:1.1rem;font-weight:700;margin-bottom:1.3rem;display:flex;align-items:center;gap:.6rem}
+.modal-foot{display:flex;gap:.65rem;margin-top:1.25rem}
+
+/* ── Logo thumb ─────────────────────────────────────────── */
+.logo-thumb{
+  width:44px;height:44px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:grid;place-items:center;
+  font-family:var(--font-d);font-weight:700;font-size:1.05rem;color:#fff;
+  overflow:hidden;
+}
+.logo-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* ── Progress bars ──────────────────────────────────────── */
+.prog-wrap{margin-bottom:.85rem}
+.prog-head{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.3rem}
+.prog-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease}
+
+/* ── Message thread look ─────────────────────────────────── */
+.msg-bubble{
+  background:var(--surface2);border-radius:12px;border:1px solid var(--border);
+  padding:1.25rem;font-size:.9rem;line-height:1.7;white-space:pre-wrap;color:var(--text);
+}
+
+/* ── Login ──────────────────────────────────────────────── */
+.login-wrap{
+  min-height:100vh;
+  background:linear-gradient(135deg,#050e1d,#0b1628,#07102a);
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+}
+[data-theme="light"] .login-wrap{background:linear-gradient(135deg,#1a237e,#283593)}
+.login-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:2.5rem 2.2rem;width:100%;max-width:400px;box-shadow:var(--shadow);
+}
+.login-logo{text-align:center;margin-bottom:1.75rem}
+.login-crown{
+  width:58px;height:58px;border-radius:14px;margin:0 auto .8rem;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:grid;place-items:center;font-size:1.5rem;
+}
+.login-logo h2{font-family:var(--font-d);font-weight:700;font-size:1.25rem}
+.login-logo p{color:var(--muted);font-size:.83rem;margin-top:.2rem}
+.pw-wrap{position:relative}
+.pw-eye{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:.88rem}
+
+/* ── File input ─────────────────────────────────────────── */
+input[type="file"].form-control{padding:.5rem .8rem}
+.img-preview{
+  width:72px;height:72px;border-radius:10px;object-fit:cover;border:2px dashed var(--border);
+  margin-top:.5rem;display:none;
+}
+.img-preview.show{display:block}
+
+/* ── Search filter (admin) ──────────────────────────────── */
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.filter-row .form-control{flex:1;min-width:170px}
+
+/* ── Pagination ─────────────────────────────────────────── */
+.pag{display:flex;gap:.35rem;margin-top:1.1rem;flex-wrap:wrap}
+.pag-btn{
+  padding:.36rem .75rem;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:.8rem;cursor:pointer;
+  transition:all .18s;font-family:var(--font-b);
+}
+.pag-btn:hover,.pag-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media(max-width:960px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .admin-main{margin-left:0}
+  .hamburger{display:flex}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero{padding:4rem 0 3.5rem}
+  .hero-stats{gap:1.75rem}
+  .grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ PUBLIC SITE ══════════ -->
+<div id="publicSite">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="showPage('home')">
+        <div class="brand-icon">👑</div>
+        Royal Technosoft Directory
+      </div>
+      <div class="nav-links">
+        <a onclick="showPage('home')" id="navHome" class="active">Home</a>
+        <a onclick="scrollTo('#listings')">Directory</a>
+        <a onclick="scrollTo('#contact')">Contact</a>
+        <button onclick="goAdmin()">Admin</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme" onclick="toggleTheme()">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <section class="hero" id="heroSection">
+    <canvas id="constellation"></canvas>
+    <div class="container" style="position:relative">
+      <div class="hero-eyebrow">✦ Curated Web Directory by Royal Technosoft</div>
+      <h1>Discover <em>Quality Websites</em><br>All in One Place</h1>
+      <p>Browse our hand-picked collection of the best websites across every category — fast, free, and always up to date.</p>
+      <div class="search-hero">
+        <i class="fa fa-search"></i>
+        <input type="text" id="heroSearch" placeholder="Search websites by name or topic…" autocomplete="off" oninput="onHeroSearch(this.value)">
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n" id="statCount">0</div><div class="hstat-l">Websites Listed</div></div>
+        <div class="hstat"><div class="hstat-n" id="statCats">0</div><div class="hstat-l">Categories</div></div>
+        <div class="hstat"><div class="hstat-n">Free</div><div class="hstat-l">Always</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Category Bar ───────────────────────────────────── -->
+  <div class="cat-bar">
+    <div class="container">
+      <div class="cat-pills" id="catPills"></div>
+    </div>
+  </div>
+
+  <!-- ── Directory ──────────────────────────────────────── -->
+  <section class="dir-section" id="listings">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Website <span>Directory</span></h2>
+          <p class="muted" style="margin-top:.25rem">Browse and discover curated websites</p>
+        </div>
+        <div class="flex gap" style="flex-wrap:wrap;align-items:center;gap:.65rem">
+          <div style="position:relative">
+            <i class="fa fa-filter" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem"></i>
+            <input type="text" id="gridSearch" placeholder="Filter listings…" autocomplete="off"
+              style="padding:.46rem .9rem .46rem 2.1rem;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:.83rem;outline:none;width:175px;transition:border-color var(--t)"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"
+              oninput="onGridSearch(this.value)">
+          </div>
+          <span class="muted" id="resultCount"></span>
+        </div>
+      </div>
+      <div class="grid" id="siteGrid"></div>
+      <div id="emptyState" class="empty hidden">
+        <span class="empty-icon">🔍</span>
+        <h3 style="margin-bottom:.5rem">No results found</h3>
+        <p>Try a different keyword or browse all categories.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────────────── -->
+  <section class="contact-sec" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Get In <em>Touch</em></h2>
+          <p>Have a question, a suggestion, or want to list your website? We'd love to hear from you.</p>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="fa fa-globe"></i></div><span class="muted">royal-technosoft.page.gd</span></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="fa fa-envelope"></i></div><span class="muted">royaltechnosoft026@gmail.com</span></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="fa fa-map-marker-alt"></i></div><span class="muted">Birgunj, Parsa, Nepal</span></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="fa fa-user-tie"></i></div><span class="muted">Rahul Sah — Founder &amp; Developer</span></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="fab fa-facebook"></i></div><span class="muted">Facebook page — Royal Technosoft</span></div>
+        </div>
+        <div class="form-card">
+          <h3>📬 Send a Message</h3>
+          <div id="contactAlert"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="cName" class="form-control" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="cEmail" class="form-control" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone (optional)</label>
+            <input type="tel" id="cPhone" class="form-control" placeholder="+977 …">
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea id="cMsg" class="form-control" placeholder="Write your message…"></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="submitContact()">
+            <i class="fa fa-paper-plane"></i> Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="yr"></span> <strong>Royal Technosoft Directory</strong> — Developed by <strong>Rahul Sah</strong> | Royal Technosoft, Birgunj, Nepal</p>
+  </footer>
+</div><!-- /publicSite -->
+
+<!-- ══════════ ADMIN LOGIN ══════════ -->
+<div id="adminLogin" class="hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-crown">👑</div>
+        <h2>Royal Technosoft</h2>
+        <p>Directory Admin Panel</p>
+      </div>
+      <div id="loginAlert"></div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" class="form-control" placeholder="admin" value="admin">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" class="form-control" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="pw-eye" onclick="togglePw('loginPass',this)"><i class="fa fa-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:.5rem" onclick="doLogin()">
+        <i class="fa fa-sign-in-alt"></i> Sign In
+      </button>
+      <p class="muted center" style="margin-top:1.2rem;font-size:.78rem">Default: <code>admin</code> / <code>.........</code></p>
+      <p class="center" style="margin-top:.75rem">
+        <button onclick="showPublic()" style="background:none;border:none;color:var(--accent);font-size:.83rem;cursor:pointer">
+          <i class="fa fa-arrow-left"></i> Back to Directory
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN PANEL ══════════ -->
+<div id="adminPanel" class="hidden">
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <div class="sb-brand-icon">👑</div>
+        <div class="sb-brand-text">Royal Technosoft<small>Admin Panel</small></div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-label">Main</div>
+        <button class="sb-link active" data-view="dash" onclick="switchView('dash',this)"><i class="fa fa-tachometer-alt"></i> Dashboard</button>
+        <div class="sb-label">Directory</div>
+        <button class="sb-link" data-view="sites" onclick="switchView('sites',this)"><i class="fa fa-globe"></i> All Websites</button>
+        <button class="sb-link" onclick="openAddModal()"><i class="fa fa-plus-circle"></i> Add Website</button>
+        <div class="sb-label">Inbox</div>
+        <button class="sb-link" data-view="msgs" onclick="switchView('msgs',this)"><i class="fa fa-envelope"></i> Messages <span class="sb-unread hidden" id="sbUnread">0</span></button>
+        <div class="sb-label">Site</div>
+        <button class="sb-link" onclick="showPublic()"><i class="fa fa-external-link-alt"></i> View Public Site</button>
+      </nav>
+      <div class="sb-footer">
+        <button onclick="doLogout()"><i class="fa fa-sign-out-alt"></i> Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="flex gap-sm">
+          <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="topbar-title" id="topbarTitle">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span class="admin-pill"><i class="fa fa-shield-alt"></i> Admin</span>
+          <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Flash -->
+        <div id="adminFlash"></div>
+
+        <!-- ── Dashboard View ───────────────────────────── -->
+        <div class="admin-view active" id="view-dash">
+          <div class="stat-grid" id="dashStats"></div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.15rem;align-items:start" id="dashGrid">
+            <!-- Recent sites table -->
+            <div class="tcard">
+              <div class="tcard-head">
+                <span class="tcard-title"><i class="fa fa-globe" style="color:var(--accent);margin-right:.4rem"></i>Recent Websites</span>
+                <button class="btn btn-primary btn-sm" onclick="openAddModal()"><i class="fa fa-plus"></i> Add New</button>
+              </div>
+              <table class="t-table" id="dashSitesTable"><tbody></tbody></table>
+            </div>
+            <!-- Right col: cats + recent msgs -->
+            <div style="display:flex;flex-direction:column;gap:1.15rem">
+              <div class="tcard">
+                <div class="tcard-head"><span class="tcard-title"><i class="fa fa-chart-pie" style="color:var(--accent);margin-right:.4rem"></i>Categories</span></div>
+                <div style="padding:1rem 1.2rem" id="catChart"></div>
+              </div>
+              <div class="tcard">
+                <div class="tcard-head">
+                  <span class="tcard-title"><i class="fa fa-envelope" style="color:var(--accent);margin-right:.4rem"></i>Recent Messages</span>
+                  <span class="badge b-orange hidden" id="dashMsgBadge">0 new</span>
+                </div>
+                <div id="dashMsgList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Websites View ────────────────────────────── -->
+        <div class="admin-view" id="view-sites">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.65rem">
+            <div>
+              <h2 style="font-family:var(--font-d);font-size:1.2rem;font-weight:700">All Websites</h2>
+              <p class="muted" id="sitesSubtitle"></p>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()"><i class="fa fa-plus"></i> Add Website</button>
+          </div>
+          <div class="filter-row">
+            <input type="text" id="adminSearch" class="form-control" placeholder="Search by title, URL…" oninput="renderSitesTable()">
+            <select id="adminCatFilter" class="form-control" style="max-width:180px" onchange="renderSitesTable()">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="tcard">
+            <table class="t-table" id="adminSitesTable"><tbody></tbody></table>
+          </div>
+          <div class="pag" id="sitesPag"></div>
+        </div>
+
+        <!-- ── Messages View ────────────────────────────── -->
+        <div class="admin-view" id="view-msgs">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.65rem">
+            <div>
+              <h2 style="font-family:var(--font-d);font-size:1.2rem;font-weight:700">Messages Inbox <span class="badge b-orange hidden" id="msgsUnreadBadge"></span></h2>
+            </div>
+          </div>
+          <div style="display:flex;gap:.45rem;margin-bottom:1rem" id="msgTabs">
+            <button class="pill active" data-mf="all" onclick="setMsgFilter('all',this)">All</button>
+            <button class="pill" data-mf="unread" onclick="setMsgFilter('unread',this)">Unread</button>
+            <button class="pill" data-mf="read" onclick="setMsgFilter('read',this)">Read</button>
+          </div>
+          <div class="tcard">
+            <table class="t-table" id="adminMsgsTable">
+              <thead><tr><th>From</th><th>Email</th><th>Phone</th><th>Preview</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── Message Detail View ──────────────────────── -->
+        <div class="admin-view" id="view-msgdetail">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="switchView('msgs',null)"><i class="fa fa-arrow-left"></i> Inbox</button>
+            <div style="margin-left:auto;display:flex;gap:.5rem">
+              <button class="btn btn-danger btn-sm" id="detailDelBtn"><i class="fa fa-trash"></i> Delete</button>
+            </div>
+          </div>
+          <div style="max-width:680px">
+            <div class="form-card" id="msgDetailCard"></div>
+          </div>
+        </div>
+      </div><!-- /content -->
+    </div><!-- /admin-main -->
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- Add / Edit Website Modal -->
+<div class="modal-bg" id="siteModal">
+  <div class="modal">
+    <h3 id="modalTitle"><i class="fa fa-globe" style="color:var(--accent)"></i> Add Website</h3>
+    <div id="modalAlert"></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Website Title *</label>
+        <input type="text" id="mTitle" class="form-control" placeholder="e.g. Royal Technosoft">
+      </div>
+      <div class="form-group">
+        <label>Website URL *</label>
+        <input type="url" id="mUrl" class="form-control" placeholder="https://example.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Category *</label>
+      <input type="text" id="mCat" class="form-control" placeholder="Technology, Education…" list="mCatList">
+      <datalist id="mCatList">
+        <option value="Technology"><option value="Development"><option value="Education"><option value="News">
+        <option value="Entertainment"><option value="Social Media"><option value="E-Commerce"><option value="Health">
+        <option value="Finance"><option value="Travel"><option value="Sports"><option value="Science">
+        <option value="Government"><option value="Search"><option value="Tools"><option value="Other">
+      </datalist>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="mDesc" class="form-control" placeholder="Briefly describe this website…"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Logo URL <span class="muted" style="text-transform:none;letter-spacing:0">(optional — paste image URL)</span></label>
+      <input type="url" id="mImg" class="form-control" placeholder="https://…/logo.png" oninput="previewImg(this.value)">
+      <img id="mImgPreview" class="img-preview" src="" alt="Preview">
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="saveSite()"><i class="fa fa-save"></i> Save</button>
+      <button class="btn btn-outline" onclick="closeModal('siteModal')">Cancel</button>
+      <button class="btn btn-danger" id="modalDelBtn" style="margin-left:auto;display:none" onclick="deleteSiteModal()"><i class="fa fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal" style="max-width:400px">
+    <h3><i class="fa fa-exclamation-triangle" style="color:var(--danger)"></i> Confirm Delete</h3>
+    <p style="color:var(--muted);margin-bottom:1.5rem" id="confirmText">Are you sure?</p>
+    <div class="modal-foot">
+      <button class="btn btn-danger" id="confirmOk">Yes, Delete</button>
+      <button class="btn btn-outline" onclick="closeModal('confirmModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  ROYAL TECHNOSOFT DIRECTORY — Core Application
+//  Developer: Rahul Sah | Royal Technosoft
+// ═══════════════════════════════════════════════════════════
+
+/* ── Constants ──────────────────────────────────────────── */
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'Admin@123';
+const LS_SITES   = 'rtd_sites';
+const LS_MSGS    = 'rtd_messages';
+const LS_THEME   = 'rtd_theme';
+const LS_AUTH    = 'rtd_auth';
+
+/* ── State ──────────────────────────────────────────────── */
+let sites       = [];
+let messages    = [];
+let activeCat   = 'all';
+let searchQ     = '';
+let sitesPage   = 1;
+const PER_PAGE  = 12;
+let editingId   = null;
+let msgFilter   = 'all';
+let confirmCb   = null;
+
+/* ══════════ DATA LAYER ══════════ */
+function loadData() {
+  const defSites = [
+    {id:1,title:'Royal Technosoft',url:'https://royal-technosoft.page.gd',category:'Technology',description:'Official site of Royal Technosoft — web, mobile & AI solutions from Birgunj, Nepal.',img:'',created:Date.now()-864e5*5},
+    {id:2,title:'Google',url:'https://google.com',category:'Search',description:'The world\'s most popular search engine. Find information, images, maps, and more.',img:'https://www.google.com/favicon.ico',created:Date.now()-864e5*4},
+    {id:3,title:'GitHub',url:'https://github.com/engineerrahul12',category:'Development',description:'Leading platform for code hosting, version control, and developer collaboration.',img:'',created:Date.now()-864e5*3},
+    {id:4,title:'Stack Overflow',url:'https://stackoverflow.com',category:'Development',description:'The largest Q&A community for programmers and developers worldwide.',img:'',created:Date.now()-864e5*2},
+    {id:5,title:'MDN Web Docs',url:'https://developer.mozilla.org',category:'Education',description:'Comprehensive web development documentation and learning resources by Mozilla.',img:'',created:Date.now()-864e5},
+    {id:6,title:'Bookhub',url:'https://bookhub.page.gd',category:'Design',description:'A free place where you can sell or buy your old books in nogotiable rate.',img:'',created:Date.now()-3600e3},
+
+];
+  const raw = localStorage.getItem(LS_SITES);
+  sites = raw ? JSON.parse(raw) : defSites;
+
+  const rawM = localStorage.getItem(LS_MSGS);
+  messages = rawM ? JSON.parse(rawM) : [];
+}
+function saveSites()    { localStorage.setItem(LS_SITES, JSON.stringify(sites)); }
+function saveMsgs()     { localStorage.setItem(LS_MSGS,  JSON.stringify(messages)); }
+function nextId(arr)    { return arr.length ? Math.max(...arr.map(x=>x.id)) + 1 : 1; }
+
+/* ══════════ THEME ══════════ */
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn  = document.getElementById('themeBtn');
+  if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const cur  = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem(LS_THEME, next);
+}
+
+/* ══════════ ROUTING ══════════ */
+function showPublic() {
+  document.getElementById('publicSite').classList.remove('hidden');
+  document.getElementById('adminLogin').classList.add('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  renderPublic();
+}
+function goAdmin() {
+  const auth = sessionStorage.getItem(LS_AUTH);
+  if (auth === '1') { showAdminPanel(); return; }
+  document.getElementById('publicSite').classList.add('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('adminLogin').classList.remove('hidden');
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginAlert').innerHTML = '';
+  setTimeout(() => document.getElementById('loginPass').focus(), 100);
+}
+function showAdminPanel() {
+  document.getElementById('publicSite').classList.add('hidden');
+  document.getElementById('adminLogin').classList.add('hidden');
+  document.getElementById('adminPanel').classList.remove('hidden');
+  switchView('dash', document.querySelector('.sb-link[data-view="dash"]'));
+  renderAdminAll();
+}
+function scrollTo(sel) {
+  const el = document.querySelector(sel);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ══════════ AUTH ══════════ */
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const al= document.getElementById('loginAlert');
+  if (!u || !p) { showAlert(al,'error','Please enter username and password.'); return; }
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    sessionStorage.setItem(LS_AUTH,'1');
+    showAdminPanel();
+  } else {
+    showAlert(al,'error','Invalid username or password.');
+  }
+}
+function doLogout() {
+  sessionStorage.removeItem(LS_AUTH);
+  showPublic();
+}
+
+/* ══════════ ALERTS ══════════ */
+function showAlert(el, type, msg, auto=true) {
+  const icons = {success:'fa-check-circle',error:'fa-exclamation-circle',info:'fa-info-circle'};
+  el.innerHTML = `<div class="alert alert-${type}"><i class="fa ${icons[type]||'fa-info-circle'}"></i> ${msg}</div>`;
+  if (auto) setTimeout(() => el.innerHTML = '', 4000);
+}
+function flash(type, msg) {
+  const el = document.getElementById('adminFlash');
+  showAlert(el, type, msg);
+}
+
+/* ══════════ PUBLIC RENDER ══════════ */
+function renderPublic() {
+  updateHeroStats();
+  renderCatPills();
+  renderGrid();
+}
+
+function updateHeroStats() {
+  const cats = [...new Set(sites.map(s=>s.category))];
+  document.getElementById('statCount').textContent = sites.length;
+  document.getElementById('statCats').textContent  = cats.length;
+}
+
+function renderCatPills() {
+  const cats = ['All', ...new Set(sites.map(s=>s.category))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
+  const wrap = document.getElementById('catPills');
+  wrap.innerHTML = cats.map(c => {
+    const val = c === 'All' ? 'all' : c;
+    return `<button class="pill ${activeCat===val?'active':''}" onclick="setCat('${val}')">${c==='All'?'🌐 All':c}</button>`;
+  }).join('');
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  sitesPage = 1;
+  renderCatPills();
+  renderGrid();
+}
+
+function onHeroSearch(v) {
+  searchQ = v.toLowerCase().trim();
+  document.getElementById('gridSearch').value = v;
+  renderGrid();
+  if (v) document.getElementById('listings').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function onGridSearch(v) {
+  searchQ = v.toLowerCase().trim();
+  document.getElementById('heroSearch').value = v;
+  renderGrid();
+}
+
+function filteredSites() {
+  return sites.filter(s => {
+    const matchCat = activeCat === 'all' || s.category === activeCat;
+    const matchQ   = !searchQ || s.title.toLowerCase().includes(searchQ) || (s.description||'').toLowerCase().includes(searchQ);
+    return matchCat && matchQ;
+  });
+}
+
+function renderGrid() {
+  const grid  = document.getElementById('siteGrid');
+  const empty = document.getElementById('emptyState');
+  const count = document.getElementById('resultCount');
+  const list  = filteredSites().sort((a,b)=>b.created-a.created);
+
+  count.textContent = `${list.length} website${list.length!==1?'s':''}`;
+
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map((s,i) => `
+    <article class="site-card" style="animation-delay:${i*.04}s">
+      <div class="card-head">
+        <div class="site-logo">${logoHtml(s)}</div>
+        <div class="site-meta">
+          <div class="site-name">${esc(s.title)}</div>
+          <span class="cat-tag">${esc(s.category)}</span>
+        </div>
+      </div>
+      <p class="site-desc">${esc(s.description||'')}</p>
+      <div class="card-foot">
+        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-visit">
+          <i class="fa fa-external-link-alt" style="font-size:.75rem"></i> Visit Website
+        </a>
+      </div>
+    </article>
+  `).join('');
+}
+
+function logoHtml(s, size='') {
+  if (s.img) return `<img src="${esc(s.img)}" alt="${esc(s.title)}" onerror="this.style.display='none';this.nextSibling.style.display='grid'"><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${esc(s.title[0].toUpperCase())}</span>`;
+  return esc(s.title[0].toUpperCase());
+}
+
+/* ══════════ CONTACT FORM ══════════ */
+function submitContact() {
+  const name  = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const msg   = document.getElementById('cMsg').value.trim();
+  const al    = document.getElementById('contactAlert');
+
+  if (!name || !email || !msg) { showAlert(al,'error','Name, email and message are required.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert(al,'error','Please enter a valid email address.'); return; }
+
+  messages.unshift({ id:nextId(messages), name, email, phone:phone||'', message:msg, read:false, created:Date.now() });
+  saveMsgs();
+  updateUnreadBadge();
+
+  showAlert(al,'success','✓ Message sent! We\'ll be in touch soon.');
+  ['cName','cEmail','cPhone','cMsg'].forEach(id => document.getElementById(id).value = '');
+}
+
+/* ══════════ ADMIN RENDER ══════════ */
+function renderAdminAll() {
+  renderDashboard();
+  renderSitesTable();
+  renderMsgsTable();
+  updateUnreadBadge();
+  populateCatFilter();
+}
+
+function updateUnreadBadge() {
+  const n = messages.filter(m=>!m.read).length;
+  const sb = document.getElementById('sbUnread');
+  const mb = document.getElementById('msgsUnreadBadge');
+  const db = document.getElementById('dashMsgBadge');
+  if (sb)  { sb.textContent  = n; sb.classList.toggle('hidden', n===0); }
+  if (mb)  { mb.textContent  = `${n} new`; mb.classList.toggle('hidden', n===0); }
+  if (db)  { db.textContent  = `${n} new`; db.classList.toggle('hidden', n===0); }
+}
+
+/* ── Dashboard ─────────────────────────────────────────── */
+function renderDashboard() {
+  const total   = sites.length;
+  const cats    = [...new Set(sites.map(s=>s.category))].length;
+  const totalM  = messages.length;
+  const unread  = messages.filter(m=>!m.read).length;
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="scard"><div class="scard-icon si-blue"><i class="fa fa-globe"></i></div><div><div class="scard-n">${total}</div><div class="scard-l">Total Websites</div></div></div>
+    <div class="scard"><div class="scard-icon si-gold"><i class="fa fa-tags"></i></div><div><div class="scard-n">${cats}</div><div class="scard-l">Categories</div></div></div>
+    <div class="scard"><div class="scard-icon si-green"><i class="fa fa-envelope"></i></div><div><div class="scard-n">${totalM}</div><div class="scard-l">Total Messages</div></div></div>
+    <div class="scard"><div class="scard-icon si-purple"><i class="fa fa-bell"></i></div><div><div class="scard-n">${unread}</div><div class="scard-l">Unread Messages</div></div></div>
+  `;
+
+  // Recent sites
+  const recent = [...sites].sort((a,b)=>b.created-a.created).slice(0,6);
+  const tbody  = document.querySelector('#dashSitesTable tbody');
+  tbody.innerHTML = recent.length ? recent.map(s=>`
+    <tr>
+      <td>
+        <div class="flex gap-sm">
+          <div class="logo-thumb">${logoHtml(s)}</div>
+          <div><div class="bold" style="font-size:.875rem">${esc(s.title)}</div><div class="muted" style="font-size:.75rem">${esc(hostname(s.url))}</div></div>
+        </div>
+      </td>
+      <td><span class="badge b-blue">${esc(s.category)}</span></td>
+      <td class="muted" style="font-size:.78rem">${fmtDate(s.created)}</td>
+      <td><div class="act">
+        <button class="btn btn-outline btn-sm" onclick="openEditModal(${s.id})"><i class="fa fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete(${s.id})"><i class="fa fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="4" class="t-empty">No websites yet. <button style="background:none;border:none;color:var(--accent);cursor:pointer" onclick="openAddModal()">Add one →</button></td></tr>`;
+
+  // Category bars
+  const catCounts = {};
+  sites.forEach(s => catCounts[s.category] = (catCounts[s.category]||0)+1);
+  const sorted = Object.entries(catCounts).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('catChart').innerHTML = sorted.length ? sorted.map(([cat,n])=>`
+    <div class="prog-wrap">
+      <div class="prog-head"><span class="bold" style="font-size:.8rem">${esc(cat)}</span><span class="muted">${n} site${n!==1?'s':''}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${total?Math.round(n/total*100):0}%"></div></div>
+    </div>`).join('') : '<p class="muted">No data yet.</p>';
+
+  // Recent messages
+  const recent5 = [...messages].sort((a,b)=>b.created-a.created).slice(0,5);
+  document.getElementById('dashMsgList').innerHTML = recent5.length ? recent5.map(m=>`
+    <div onclick="viewMsg(${m.id})" style="display:flex;align-items:center;gap:.7rem;padding:.72rem 1.2rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background var(--t)" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background=''">
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;color:#fff;font-weight:700;font-size:.82rem;flex-shrink:0">${esc(m.name[0].toUpperCase())}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.84rem;font-weight:${m.read?'400':'600'}">${esc(m.name)}${!m.read?'<span class="dot"></span>':''}</div>
+        <div class="muted" style="font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.message.substring(0,40))}…</div>
+      </div>
+      <div class="muted" style="font-size:.72rem;flex-shrink:0">${fmtDate(m.created)}</div>
+    </div>`).join('') : '<p class="muted" style="padding:1rem 1.2rem">No messages yet.</p>';
+}
+
+/* ── Sites Table ────────────────────────────────────────── */
+function populateCatFilter() {
+  const sel = document.getElementById('adminCatFilter');
+  const cats = [...new Set(sites.map(s=>s.category))].sort();
+  const cur  = sel.value;
+  sel.innerHTML = '<option value="">All Categories</option>' + cats.map(c=>`<option value="${esc(c)}"${c===cur?' selected':''}>${esc(c)}</option>`).join('');
+}
+
+function renderSitesTable() {
+  const q   = (document.getElementById('adminSearch')?.value||'').toLowerCase();
+  const cat = document.getElementById('adminCatFilter')?.value||'';
+  const list= sites.filter(s=>{
+    const mQ  = !q || s.title.toLowerCase().includes(q) || (s.url||'').toLowerCase().includes(q) || (s.description||'').toLowerCase().includes(q);
+    const mC  = !cat || s.category===cat;
+    return mQ && mC;
+  }).sort((a,b)=>b.created-a.created);
+
+  document.getElementById('sitesSubtitle').textContent = `${list.length} listing${list.length!==1?'s':''}`;
+
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  sitesPage   = Math.min(sitesPage, pages);
+  const paged = list.slice((sitesPage-1)*PER_PAGE, sitesPage*PER_PAGE);
+
+  const tbody = document.querySelector('#adminSitesTable tbody');
+  if (!tbody) {
+    document.getElementById('adminSitesTable').innerHTML = '<thead><tr><th>#</th><th>Website</th><th>URL</th><th>Category</th><th>Added</th><th>Actions</th></tr></thead><tbody></tbody>';
+  }
+  document.querySelector('#adminSitesTable tbody').innerHTML = paged.length ? paged.map((s,i)=>`
+    <tr>
+      <td class="muted" style="font-size:.78rem">${(sitesPage-1)*PER_PAGE+i+1}</td>
+      <td>
+        <div class="flex gap-sm">
+          <div class="logo-thumb">${logoHtml(s)}</div>
+          <div><div class="bold" style="font-size:.875rem">${esc(s.title)}</div><div class="muted" style="font-size:.74rem;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((s.description||'').substring(0,48))}${(s.description||'').length>48?'…':''}</div></div>
+        </div>
+      </td>
+      <td><a href="${esc(s.url)}" target="_blank" style="font-size:.8rem;color:var(--accent);max-width:160px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(hostname(s.url))} <i class="fa fa-external-link-alt" style="font-size:.65rem"></i></a></td>
+      <td><span class="badge b-blue">${esc(s.category)}</span></td>
+      <td class="muted" style="font-size:.78rem;white-space:nowrap">${fmtDate(s.created)}</td>
+      <td><div class="act">
+        <button class="btn btn-outline btn-sm" onclick="openEditModal(${s.id})"><i class="fa fa-edit"></i> Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete(${s.id})"><i class="fa fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="6" class="t-empty">No websites found${q||cat?' matching your filters':''}.${!q&&!cat?' <button style="background:none;border:none;color:var(--accent);cursor:pointer" onclick="openAddModal()">Add one →</button>':''}</td></tr>`;
+
+  // Pagination
+  const pag = document.getElementById('sitesPag');
+  if (pages <= 1) { pag.innerHTML=''; return; }
+  const btns = [];
+  if (sitesPage > 1) btns.push(`<button class="pag-btn" onclick="goSitesPage(${sitesPage-1})">‹</button>`);
+  for (let p=Math.max(1,sitesPage-2); p<=Math.min(pages,sitesPage+2); p++)
+    btns.push(`<button class="pag-btn ${p===sitesPage?'active':''}" onclick="goSitesPage(${p})">${p}</button>`);
+  if (sitesPage < pages) btns.push(`<button class="pag-btn" onclick="goSitesPage(${sitesPage+1})">›</button>`);
+  pag.innerHTML = btns.join('');
+}
+function goSitesPage(p) { sitesPage = p; renderSitesTable(); }
+
+/* ── Messages Table ─────────────────────────────────────── */
+function setMsgFilter(f, el) {
+  msgFilter = f;
+  document.querySelectorAll('#msgTabs .pill').forEach(p=>p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderMsgsTable();
+}
+
+function renderMsgsTable() {
+  const list = [...messages].filter(m => msgFilter==='all' ? true : msgFilter==='unread' ? !m.read : m.read)
+                            .sort((a,b)=>b.created-a.created);
+  const tbody = document.querySelector('#adminMsgsTable tbody');
+  tbody.innerHTML = list.length ? list.map(m=>`
+    <tr style="font-weight:${m.read?'400':'600'}">
+      <td>
+        <div class="flex gap-sm">
+          <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">${esc(m.name[0].toUpperCase())}</div>
+          ${esc(m.name)}${!m.read?'<span class="dot"></span>':''}
+        </div>
+      </td>
+      <td class="muted" style="font-size:.82rem">${esc(m.email)}</td>
+      <td class="muted" style="font-size:.82rem">${esc(m.phone||'—')}</td>
+      <td class="muted" style="font-size:.82rem;max-width:180px">${esc(m.message.substring(0,55))}${m.message.length>55?'…':''}</td>
+      <td class="muted" style="font-size:.78rem;white-space:nowrap">${fmtDateTime(m.created)}</td>
+      <td><span class="badge ${m.read?'b-green':'b-orange'}">${m.read?'Read':'New'}</span></td>
+      <td><div class="act">
+        <button class="btn btn-outline btn-sm" onclick="viewMsg(${m.id})"><i class="fa fa-eye"></i> View</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteMsgConfirm(${m.id})"><i class="fa fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="7" class="t-empty">No messages found.</td></tr>`;
+}
+
+function viewMsg(id) {
+  const m = messages.find(x=>x.id===id);
+  if (!m) return;
+  // Mark as read
+  if (!m.read) { m.read = true; saveMsgs(); updateUnreadBadge(); renderMsgsTable(); }
+
+  switchView('msgdetail', null);
+  document.getElementById('detailDelBtn').onclick = () => deleteMsgConfirm(id);
+
+  document.getElementById('msgDetailCard').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);margin-bottom:1.25rem">
+      <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;color:#fff;font-size:1.35rem;font-weight:700;flex-shrink:0">${esc(m.name[0].toUpperCase())}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:1.05rem">${esc(m.name)}</div>
+        <div class="muted" style="font-size:.84rem;margin-top:.2rem">
+          <a href="mailto:${esc(m.email)}" style="color:var(--accent)">${esc(m.email)}</a>${m.phone?` &nbsp;·&nbsp; <a href="tel:${esc(m.phone)}" style="color:var(--accent)">${esc(m.phone)}</a>`:''}
+        </div>
+      </div>
+      <div style="text-align:right">
+        <span class="badge b-green">Read</span>
+        <div class="muted" style="font-size:.75rem;margin-top:.3rem">${fmtDateTime(m.created)}</div>
+      </div>
+    </div>
+    <div class="muted" style="font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.75rem">Message</div>
+    <div class="msg-bubble">${esc(m.message)}</div>
+    <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)">
+      <a href="mailto:${esc(m.email)}?subject=Re: Your message to Royal Technosoft&body=Hi ${encodeURIComponent(m.name)},%0D%0A%0D%0A" class="btn btn-primary">
+        <i class="fa fa-reply"></i> Reply via Email
+      </a>
+    </div>`;
+}
+
+function deleteMsgConfirm(id) {
+  confirm2(`Delete message from "${(messages.find(m=>m.id===id)||{}).name||'?'}"? This cannot be undone.`, () => {
+    messages = messages.filter(m=>m.id!==id);
+    saveMsgs();
+    updateUnreadBadge();
+    renderMsgsTable();
+    if (document.getElementById('view-msgdetail').classList.contains('active')) switchView('msgs',null);
+    flash('success','Message deleted.');
+  });
+}
+
+/* ══════════ SITE MODAL ══════════ */
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modalTitle').innerHTML = '<i class="fa fa-plus-circle" style="color:var(--accent)"></i> Add Website';
+  document.getElementById('mTitle').value = '';
+  document.getElementById('mUrl').value   = '';
+  document.getElementById('mCat').value   = '';
+  document.getElementById('mDesc').value  = '';
+  document.getElementById('mImg').value   = '';
+  document.getElementById('mImgPreview').classList.remove('show');
+  document.getElementById('modalDelBtn').style.display = 'none';
+  document.getElementById('modalAlert').innerHTML = '';
+  openModal('siteModal');
+}
+function openEditModal(id) {
+  const s = sites.find(x=>x.id===id);
+  if (!s) return;
+  editingId = id;
+  document.getElementById('modalTitle').innerHTML = '<i class="fa fa-edit" style="color:var(--gold)"></i> Edit Website';
+  document.getElementById('mTitle').value = s.title;
+  document.getElementById('mUrl').value   = s.url;
+  document.getElementById('mCat').value   = s.category;
+  document.getElementById('mDesc').value  = s.description||'';
+  document.getElementById('mImg').value   = s.img||'';
+  const prev = document.getElementById('mImgPreview');
+  if (s.img) { prev.src = s.img; prev.classList.add('show'); } else { prev.classList.remove('show'); }
+  document.getElementById('modalDelBtn').style.display = '';
+  document.getElementById('modalAlert').innerHTML = '';
+  openModal('siteModal');
+}
+function previewImg(url) {
+  const prev = document.getElementById('mImgPreview');
+  if (url) { prev.src = url; prev.classList.add('show'); } else { prev.classList.remove('show'); }
+}
+function saveSite() {
+  const title = document.getElementById('mTitle').value.trim();
+  const url   = document.getElementById('mUrl').value.trim();
+  const cat   = document.getElementById('mCat').value.trim();
+  const desc  = document.getElementById('mDesc').value.trim();
+  const img   = document.getElementById('mImg').value.trim();
+  const al    = document.getElementById('modalAlert');
+
+  if (!title) { showAlert(al,'error','Title is required.'); return; }
+  if (!url)   { showAlert(al,'error','URL is required.'); return; }
+  if (!/^https?:\/\/.+/.test(url)) { showAlert(al,'error','URL must start with http:// or https://'); return; }
+  if (!cat)   { showAlert(al,'error','Category is required.'); return; }
+
+  if (editingId) {
+    const idx = sites.findIndex(s=>s.id===editingId);
+    if (idx>-1) sites[idx] = { ...sites[idx], title, url, category:cat, description:desc, img };
+    flash('success',`"${title}" updated successfully!`);
+  } else {
+    sites.unshift({ id:nextId(sites), title, url, category:cat, description:desc, img, created:Date.now() });
+    flash('success',`"${title}" added successfully!`);
+  }
+  saveSites();
+  closeModal('siteModal');
+  renderAdminAll();
+  renderPublic();
+}
+function deleteSiteModal() {
+  closeModal('siteModal');
+  if (editingId) confirmDelete(editingId);
+}
+function confirmDelete(id) {
+  const s = sites.find(x=>x.id===id);
+  confirm2(`Delete "${s?.title||'this website'}"? This cannot be undone.`, () => {
+    sites = sites.filter(x=>x.id!==id);
+    saveSites();
+    renderAdminAll();
+    renderPublic();
+    flash('success','Website deleted.');
+  });
+}
+
+/* ══════════ CONFIRM MODAL ══════════ */
+function confirm2(text, cb) {
+  document.getElementById('confirmText').textContent = text;
+  confirmCb = cb;
+  document.getElementById('confirmOk').onclick = () => { closeModal('confirmModal'); cb(); };
+  openModal('confirmModal');
+}
+
+/* ══════════ MODAL HELPERS ══════════ */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-bg')) e.target.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
+});
+
+/* ══════════ ADMIN VIEW SWITCH ══════════ */
+function switchView(view, btn) {
+  document.querySelectorAll('.admin-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view)?.classList.add('active');
+  document.querySelectorAll('.sb-link[data-view]').forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const titles = { dash:'Dashboard', sites:'Manage Websites', msgs:'Messages Inbox', msgdetail:'View Message' };
+  document.getElementById('topbarTitle').textContent = titles[view] || 'Admin';
+
+  if (view === 'sites') renderSitesTable();
+  if (view === 'msgs')  renderMsgsTable();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+/* ══════════ SIDEBAR ══════════ */
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const sb = document.getElementById('sidebar');
+  const hb = document.getElementById('hamburger');
+  if (sb && hb && !sb.contains(e.target) && !hb.contains(e.target)) sb.classList.remove('open');
+});
+
+/* ══════════ HELPERS ══════════ */
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function hostname(url) {
+  try { return new URL(url).hostname; } catch { return url; }
+}
+function fmtDate(ts) {
+  return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function fmtDateTime(ts) {
+  return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  const ic  = btn.querySelector('i');
+  if (inp.type === 'password') { inp.type = 'text';     ic.className='fa fa-eye-slash'; }
+  else                         { inp.type = 'password'; ic.className='fa fa-eye'; }
+}
+
+/* ══════════ CONSTELLATION ══════════ */
+function initConstellation() {
+  const canvas = document.getElementById('constellation');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    nodes = Array.from({length: Math.floor(W*H/12000)}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28,
+      r: Math.random()*1.5+.5
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const starColor = isDark ? 'rgba(180,200,255,' : 'rgba(100,130,220,';
+
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x<0||n.x>W) n.vx*=-1;
+      if (n.y<0||n.y>H) n.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+      ctx.fillStyle = starColor + '.7)';
+      ctx.fill();
+    });
+    nodes.forEach((a,i) => nodes.slice(i+1).forEach(b => {
+      const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d < 110) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = starColor + (0.18*(1-d/110))+')';
+        ctx.lineWidth = .6;
+        ctx.stroke();
+      }
+    }));
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+}
+
+/* ══════════ INIT ══════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Theme
+  const saved = localStorage.getItem(LS_THEME) ||
+    (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  applyTheme(saved);
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Data
+  loadData();
+
+  // Public
+  renderPublic();
+  initConstellation();
+
+  // Check if returning admin
+  if (sessionStorage.getItem(LS_AUTH) === '1') showAdminPanel();
+});
+</script>
+</body>
+</html>
